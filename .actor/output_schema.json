@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Duplications Checker output",
+    "description": "The Actor checks items from a dataset (`datasetId`), a key-value store record (`keyValueStoreRecord`) or `rawData` for duplicate values in the given `fields`. It saves a duplication report as the `OUTPUT` record of the default key-value store and, when `showItems` is true (default), pushes the duplicate items to the default dataset.",
+    "properties": {
+        "report": {
+            "type": "string",
+            "title": "Duplication report",
+            "description": "JSON object keyed by each duplicate field value that occurred at least `minDuplications` times (values from all checked `fields` share one key space; missing, null or empty values are grouped under `MISSING!` when `showMissing` is true). Each value has `count` (number of occurrences), `originalIndexes` (indexes of the items in the source data, after `preCheckFunction` and counted from `offset`; only when `showIndexes` is true) and `outputIndexes` (positions of these items in the default dataset; only when `showItems` is true).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+        },
+        "duplicateItems": {
+            "type": "string",
+            "title": "Duplicate items",
+            "description": "Only written when `showItems` is true. One item per occurrence of a duplicate value: once a value reaches `minDuplications` occurrences, all its earlier items are pushed together with the current one, and every later occurrence is pushed as it is found. Items keep the shape of the source items, or of the `preCheckFunction` output if one is given; the Actor adds no fields. An item that is a duplicate in more than one of `fields` is pushed once per field. Use `outputIndexes` in the report to find the items for a given value.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
